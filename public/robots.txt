@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.rafaelmonteiroodontologia.com.br/sitemap.xml

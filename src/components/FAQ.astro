@@ -1,0 +1,13 @@
+---
+const items = [
+ ['Como funciona a avaliação?','A consulta é um momento de escuta e análise. Conversamos sobre seus objetivos e avaliamos quais possibilidades fazem sentido para o seu caso.'],
+ ['Como saber qual tratamento é indicado para mim?','A indicação depende da sua saúde bucal, características faciais, expectativas e necessidades. Por isso, ela é definida individualmente na avaliação.'],
+ ['O resultado das lentes fica natural?','O planejamento busca respeitar proporções, textura e luminosidade para criar um resultado harmônico com você — nunca padronizado.'],
+ ['Como é feito o planejamento do sorriso?','Com uma análise detalhada do sorriso, dentes e face, além de uma conversa cuidadosa sobre o que você deseja preservar e transformar.'],
+ ['Quanto tempo dura o tratamento?','O tempo varia conforme o plano individual. Na avaliação, explicamos etapas, prazos e cuidados necessários com clareza.'],
+ ['O clareamento é indicado para todos?','Nem sempre. A saúde bucal e a origem do escurecimento precisam ser avaliadas antes de qualquer indicação.'],
+ ['Posso combinar diferentes tratamentos?','Em alguns casos, uma abordagem integrada é recomendada. O planejamento define uma sequência segura e coerente para cada necessidade.'],
+ ['Como funciona o acompanhamento após o tratamento?','Mantemos o acompanhamento com orientações e retornos definidos de acordo com o tratamento realizado.'],
+];
+---
+<div class="border-t border-coffee/15">{items.map(([q,a],i) => <details class="border-b border-coffee/15 py-5 group"><summary class="flex cursor-pointer list-none items-center justify-between gap-6 text-base font-medium"><span>{q}</span><span class="text-xl font-light transition group-open:rotate-45">+</span></summary><p class="max-w-2xl pt-4 text-sm leading-6 text-mute">{a}</p></details>)}</div>

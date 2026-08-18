@@ -1,0 +1,17 @@
+---
+import { site, whatsAppUrl } from '../data/site';
+const nav = [['Tratamentos','#tratamentos'],['Sobre','#sobre'],['Resultados','#resultados'],['FAQ','#faq'],['Localização','#localizacao']];
+---
+<header class="sticky top-0 z-50 border-b border-coffee/10 bg-ivory/90 backdrop-blur-md">
+  <div class="wrap flex h-19 items-center justify-between gap-4 py-3">
+    <a href="#inicio" aria-label="Página inicial Rafael Monteiro Odontologia" class="leading-none"><span class="block font-serif text-xl tracking-[.04em]">RAFAEL MONTEIRO</span><span class="mt-1 block text-[8px] font-medium tracking-[.27em] text-mute">ODONTOLOGIA</span></a>
+    <nav aria-label="Navegação principal" class="hidden items-center gap-7 lg:flex">{nav.map(([label, href]) => <a class="text-[11px] uppercase tracking-[.11em] transition hover:text-champagne" href={href}>{label}</a>)}</nav>
+    <a class="button-primary hidden sm:inline-flex" href={whatsAppUrl} target="_blank" rel="noreferrer">Agendar avaliação</a>
+    <button class="grid size-11 place-items-center lg:hidden" aria-label="Abrir menu" aria-expanded="false" data-menu-button><span class="block h-px w-6 bg-coffee"></span><span class="-mt-4 block h-px w-6 bg-coffee"></span></button>
+  </div>
+  <nav aria-label="Menu mobile" class="hidden border-t border-coffee/10 bg-ivory px-5 py-6" data-menu>{nav.map(([label, href]) => <a class="block border-b border-coffee/10 py-4 text-sm" href={href}>{label}</a>)}<a class="button-primary mt-6 w-full" href={whatsAppUrl} target="_blank" rel="noreferrer">Agendar avaliação</a></nav>
+</header>
+<script>
+ const button=document.querySelector('[data-menu-button]'); const menu=document.querySelector('[data-menu]');
+ button?.addEventListener('click',()=>{ const open=menu?.classList.toggle('hidden')===false; button.setAttribute('aria-expanded',String(open)); });
+</script>

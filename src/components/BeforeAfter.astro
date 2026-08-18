@@ -1,0 +1,16 @@
+---
+interface Props { before: string; after: string; label: string; description: string; }
+const {before,after,label,description}=Astro.props;
+---
+<article class="group">
+  <div class="relative aspect-[4/5] overflow-hidden bg-sand" data-compare>
+    <img src={after} alt={`Depois: ${label}`} width="900" height="1125" loading="lazy" class="absolute inset-0 size-full object-cover" />
+    <div class="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r-2 border-white" data-before-wrap><img src={before} alt={`Antes: ${label}`} width="900" height="1125" loading="lazy" class="h-full max-w-none object-cover" data-before-image /></div>
+    <input class="absolute inset-0 z-10 size-full cursor-ew-resize opacity-0" type="range" min="0" max="100" value="50" aria-label={`Comparar antes e depois: ${label}`} data-slider />
+    <span class="absolute left-4 top-4 bg-ink/70 px-2 py-1 text-[9px] font-semibold tracking-[.18em] text-white">ANTES</span><span class="absolute right-4 top-4 bg-ivory/80 px-2 py-1 text-[9px] font-semibold tracking-[.18em] text-ink">DEPOIS</span><span class="absolute left-1/2 top-1/2 z-20 grid size-8 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-xs text-coffee shadow" data-handle>↔</span>
+  </div>
+  <p class="mt-5 text-[10px] font-semibold uppercase tracking-[.17em] text-champagne">{label}</p><p class="mt-2 max-w-sm text-sm leading-6 text-mute">{description}</p>
+</article>
+<script>
+ document.querySelectorAll('[data-compare]').forEach((compare) => { const slider=compare.querySelector('[data-slider]'); const wrap=compare.querySelector('[data-before-wrap]'); const handle=compare.querySelector('[data-handle]'); const image=compare.querySelector('[data-before-image]'); const sync=()=>{const x=slider.value; wrap.style.width=x+'%'; handle.style.left=x+'%'; image.style.width=compare.clientWidth+'px'}; slider.addEventListener('input',sync); window.addEventListener('resize',sync); sync(); });
+</script>

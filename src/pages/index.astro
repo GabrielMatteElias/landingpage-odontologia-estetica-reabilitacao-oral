@@ -1,0 +1,370 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import BeforeAfter from "../components/BeforeAfter.astro";
+import FAQ from "../components/FAQ.astro";
+import { site, whatsAppUrl } from "../data/site";
+const photos = site.images;
+---
+
+<BaseLayout
+  ><Header />
+  <main id="inicio">
+    <section
+      class="wrap grid min-h-[calc(100svh-76px)] items-end gap-10 py-10 lg:grid-cols-[.86fr_1.14fr] lg:gap-16 lg:py-14"
+    >
+      <div class="order-2 pb-4 lg:order-1 lg:pb-14">
+        <p class="eyebrow mb-7">Estética dental · Porto Alegre</p><h1
+          class="display max-w-xl text-6xl leading-[.87] sm:text-7xl lg:text-8xl"
+        >
+          Seu sorriso,<br /><em class="font-normal">do seu jeito.</em>
+        </h1><p class="mt-7 max-w-md text-base leading-7 text-mute">
+          Odontologia estética planejada para valorizar seus traços com
+          naturalidade — sem fórmulas prontas.
+        </p><div class="mt-9 flex flex-wrap items-center gap-6">
+          <a
+            class="button-primary"
+            href={whatsAppUrl}
+            target="_blank"
+            rel="noreferrer">Agendar avaliação</a
+          ><a class="line-link" href="#resultados">Conhecer o trabalho</a>
+        </div>
+      </div>
+      <figure
+        class="order-1 relative h-[54svh] overflow-hidden bg-sand lg:order-2 lg:h-[min(74svh,760px)]"
+      >
+        <img
+          src={photos.hero}
+          alt="Mulher sorrindo de forma natural em retrato editorial"
+          width="1600"
+          height="1900"
+          fetchpriority="high"
+          class="size-full object-cover object-center"
+        /><figcaption
+          class="absolute bottom-5 left-5 text-[9px] font-medium uppercase tracking-[.18em] text-white/90"
+        >
+          Naturalidade em cada detalhe
+        </figcaption>
+      </figure>
+    </section>
+    <section class="bg-coffee py-24 text-ivory sm:py-32">
+      <div class="wrap">
+        <p class="eyebrow">Uma escolha pessoal</p><p
+          class="display mt-7 max-w-5xl text-5xl leading-[.96] sm:text-6xl lg:text-8xl"
+        >
+          Um sorriso bonito não precisa <em class="text-champagne"
+            >parecer artificial.</em>
+        </p><p class="mt-10 max-w-xl text-base leading-7 text-white/65">
+          O objetivo não é mudar a sua identidade. É entender seus traços, o seu
+          sorriso e o que faz sentido para que o resultado pareça naturalmente
+          seu.
+        </p>
+      </div>
+    </section>
+    <section
+      id="tratamentos"
+      class="wrap grid gap-10 py-24 sm:py-32 lg:grid-cols-2 lg:items-center lg:gap-20"
+    >
+      <figure class="reveal overflow-hidden">
+        <img
+          src={photos.treatment}
+          alt="Detalhe de sorriso com aparência natural"
+          width="1200"
+          height="1400"
+          loading="lazy"
+          class="aspect-[4/5] w-full object-cover transition duration-700 hover:scale-[1.03]"
+        />
+      </figure><div class="reveal">
+        <p class="eyebrow">Lentes e reabilitação estética</p><h2
+          class="display mt-6 max-w-lg text-5xl leading-[.93] sm:text-6xl"
+        >
+          Um novo sorriso começa antes do tratamento.
+        </h2><p class="mt-7 max-w-md leading-7 text-mute">
+          Cada caso começa com observação: proporções dentais, expressão facial,
+          textura, cor e as suas expectativas. A técnica só entra em cena quando
+          existe um plano que respeita o todo.
+        </p><a
+          class="line-link mt-9"
+          href={whatsAppUrl}
+          target="_blank"
+          rel="noreferrer">Conversar sobre seu caso</a>
+      </div>
+    </section>
+    <section class="border-y border-coffee/10 bg-[#f0e9df] py-24 sm:py-32">
+      <div class="wrap grid gap-14 lg:grid-cols-[1.1fr_.9fr]">
+        <div>
+          <p class="eyebrow">Método</p><h2
+            class="display mt-6 text-5xl leading-[.94] sm:text-7xl"
+          >
+            Planejamento antes de procedimento.
+          </h2>
+        </div><div
+          class="border-l border-champagne pl-6 text-base leading-7 text-mute sm:pl-10"
+        >
+          Não há dois sorrisos iguais. Por isso, cada planejamento considera
+          características faciais, proporções, necessidades estéticas e o seu
+          desejo de resultado. É uma abordagem cuidadosa, sem padronizações.
+        </div>
+      </div>
+    </section>
+    <section id="resultados" class="wrap py-24 sm:py-32">
+      <div class="flex flex-col justify-between gap-8 sm:flex-row sm:items-end">
+        <div>
+          <p class="eyebrow">Casos selecionados</p><h2
+            class="display mt-5 text-5xl sm:text-7xl"
+          >
+            Resultados que parecem seus.
+          </h2>
+        </div><p class="max-w-xs text-sm leading-6 text-mute">
+          Deslize para observar como mudanças sutis podem transformar a harmonia
+          do sorriso.
+        </p>
+      </div><div class="mt-14 grid gap-8 md:grid-cols-2">
+        <BeforeAfter
+          before={photos.before}
+          after={photos.after}
+          label="Reabilitação estética"
+          description="Reorganização de proporções e luminosidade, preservando a personalidade do sorriso."
+        /><BeforeAfter
+          before={photos.after}
+          after={photos.before}
+          label="Lentes de contato"
+          description="Um planejamento voltado à naturalidade, equilíbrio e expressão facial."
+        />
+      </div><p class="mt-8 text-xs text-mute">
+        Resultados podem variar de acordo com as características e necessidades
+        de cada paciente.
+      </p>
+    </section>
+    <section class="bg-coffee py-24 text-ivory sm:py-32">
+      <div class="wrap grid gap-12 lg:grid-cols-2">
+        <div>
+          <p class="eyebrow">O que faz parte do cuidado</p><h2
+            class="display mt-6 text-5xl leading-[.94] sm:text-7xl"
+          >
+            A estética está nos detalhes. O cuidado, em todo o processo.
+          </h2>
+        </div><div class="grid content-end gap-0">
+          {
+            site.treatments.map((t, i) => (
+              <div class="flex items-center justify-between border-t border-white/20 py-5">
+                <>
+                  <span class="text-xs text-champagne">0{i + 1}</span>
+                  <h3 class="font-serif text-2xl">{t}</h3>
+                  <span>↗</span>
+                </>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+    <section
+      id="sobre"
+      class="wrap grid gap-12 py-24 sm:py-32 lg:grid-cols-[.9fr_1.1fr] lg:items-center"
+    >
+      <figure class="overflow-hidden">
+        <img
+          src={photos.doctor}
+          alt="Retrato do Dr. Rafael Monteiro em ambiente profissional"
+          width="1000"
+          height="1250"
+          loading="lazy"
+          class="aspect-[4/5] w-full object-cover grayscale-[20%]"
+        />
+      </figure><div>
+        <p class="eyebrow">Dr. Rafael Monteiro</p><h2
+          class="display mt-6 text-5xl sm:text-7xl"
+        >
+          Cuidado técnico, olhar sensível.
+        </h2><p class="mt-7 max-w-lg leading-7 text-mute">
+          Dentista com cerca de oito anos de experiência em odontologia estética
+          e reabilitação oral. Seu trabalho une planejamento minucioso, escuta e
+          uma busca constante por resultados que se integrem à história de cada
+          paciente.
+        </p><p class="mt-5 max-w-lg leading-7 text-mute">
+          Do primeiro encontro ao acompanhamento, a experiência é pessoal,
+          transparente e atenta ao que importa para você.
+        </p>
+      </div>
+    </section>
+    <section class="bg-[#eee6dc] py-24 sm:py-32">
+      <div class="wrap">
+        <p class="eyebrow">A experiência</p><h2
+          class="display mt-5 text-5xl sm:text-7xl"
+        >
+          Cada sorriso começa com uma conversa.
+        </h2><div class="mt-16 grid gap-0 md:grid-cols-4">
+          {
+            [
+              [
+                "01",
+                "Avaliação",
+                "Entendemos seus objetivos, expectativas e características.",
+              ],
+              [
+                "02",
+                "Planejamento",
+                "Definimos a melhor estratégia para o seu caso.",
+              ],
+              [
+                "03",
+                "Tratamento",
+                "Executamos o plano com atenção aos detalhes.",
+              ],
+              [
+                "04",
+                "Acompanhamento",
+                "Orientamos os próximos passos com proximidade.",
+              ],
+            ].map(([n, t, d]) => (
+              <div class="border-t border-coffee/20 py-5 pr-6 md:border-r md:px-6 md:first:pl-0">
+                <>
+                  <span class="font-serif text-4xl text-champagne">{n}</span>
+                  <h3 class="mt-10 font-serif text-2xl">{t}</h3>
+                  <p class="mt-3 text-sm leading-6 text-mute">{d}</p>
+                </>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+    <section class="wrap py-24 sm:py-32">
+      <p class="eyebrow">Relatos</p><h2
+        class="display mt-5 text-5xl sm:text-7xl"
+      >
+        Confiança se constrói com cuidado.
+      </h2><div class="mt-14 grid gap-10 md:grid-cols-3">
+        {
+          site.testimonials.map((t) => (
+            <blockquote class="border-t border-coffee/20 pt-6">
+              <>
+                <p class="font-serif text-2xl leading-8">“{t.quote}”</p>
+                <footer class="mt-7 text-[10px] font-semibold uppercase tracking-[.15em] text-mute">
+                  {t.name} · {t.role}
+                </footer>
+              </>
+            </blockquote>
+          ))
+        }
+      </div>
+    </section>
+    <section class="bg-coffee py-24 text-ivory sm:py-32">
+      <div class="wrap grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
+        <div>
+          <p class="eyebrow">@rafaelmonteiroodontologia</p><h2
+            class="display mt-6 text-5xl leading-[.95] sm:text-6xl"
+          >
+            Um pouco mais do meu trabalho.
+          </h2><p class="mt-6 max-w-sm text-sm leading-6 text-white/65">
+            Resultados, bastidores e conteúdo sobre estética dental no
+            Instagram.
+          </p><a
+            class="button-light mt-8"
+            href={site.instagram}
+            target="_blank"
+            rel="noreferrer">Conhecer o Instagram</a>
+        </div><div class="grid grid-cols-3 gap-2">
+          {
+            photos.instagram.map((image) => (
+              <img
+                src={image}
+                alt="Registro do cotidiano clínico e estético"
+                width="500"
+                height="500"
+                loading="lazy"
+                class="aspect-square object-cover opacity-90"
+              />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+    <section
+      id="faq"
+      class="wrap grid gap-12 py-24 sm:py-32 lg:grid-cols-[.75fr_1.25fr]"
+    >
+      <div>
+        <p class="eyebrow">Dúvidas frequentes</p><h2
+          class="display mt-5 text-5xl leading-[.94] sm:text-6xl"
+        >
+          Informação clara é parte do cuidado.
+        </h2>
+      </div><FAQ />
+    </section>
+    <section
+      id="localizacao"
+      class="border-y border-coffee/10 bg-[#eee6dc] py-24 sm:py-28"
+    >
+      <div class="wrap grid gap-12 lg:grid-cols-2">
+        <div>
+          <p class="eyebrow">Em Moinhos de Vento</p><h2
+            class="display mt-5 text-5xl sm:text-6xl"
+          >
+            Um espaço pensado para você se sentir à vontade.
+          </h2>
+        </div><address class="not-italic">
+          <p class="text-xl font-serif">{site.address}<br />{site.city}</p><p
+            class="mt-6 text-sm text-mute"
+          >
+            {site.hours}<br />WhatsApp: (51) 99999-9999
+          </p><a
+            href={site.maps}
+            target="_blank"
+            rel="noreferrer"
+            class="line-link mt-8">Ver localização</a>
+        </address>
+      </div>
+    </section>
+    <section class="bg-coffee py-25 text-center text-ivory sm:py-36">
+      <div class="wrap">
+        <p class="eyebrow">Seu próximo passo</p><h2
+          class="display mx-auto mt-6 max-w-3xl text-6xl leading-[.9] sm:text-8xl"
+        >
+          Seu sorriso começa com uma conversa.
+        </h2><p class="mx-auto mt-8 max-w-lg text-base leading-7 text-white/65">
+          Agende uma avaliação personalizada e descubra quais possibilidades
+          fazem sentido para o seu sorriso.
+        </p><a
+          class="button-light mt-10"
+          href={whatsAppUrl}
+          target="_blank"
+          rel="noreferrer">Agendar avaliação</a>
+      </div>
+    </section>
+  </main>
+  <a
+    href={whatsAppUrl}
+    aria-label="Agendar avaliação pelo WhatsApp"
+    target="_blank"
+    rel="noreferrer"
+    class="fixed bottom-5 right-5 z-40 grid size-13 place-items-center rounded-full bg-[#25D366] text-xl text-white shadow-lg transition hover:scale-105 sm:bottom-7 sm:right-7"
+    >◔</a
+  >
+  <footer class="bg-ink py-12 text-white/65">
+    <div class="wrap grid gap-8 text-sm sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <p class="font-serif text-xl text-white">RAFAEL MONTEIRO</p><p
+          class="mt-1 text-[9px] tracking-[.2em]"
+        >
+          ODONTOLOGIA
+        </p>
+      </div><div><p>{site.doctor}</p><p class="mt-2">{site.city}</p></div><div>
+        <a href={whatsAppUrl} target="_blank" rel="noreferrer">WhatsApp</a><br
+        /><a
+          class="mt-2 inline-block"
+          href={site.instagram}
+          target="_blank"
+          rel="noreferrer">Instagram</a>
+      </div><div>
+        <p>{site.hours}</p><a href="#" class="mt-2 inline-block"
+          >Política de privacidade</a>
+      </div>
+    </div><div
+      class="wrap mt-10 border-t border-white/10 pt-5 text-[10px] uppercase tracking-[.12em]"
+    >
+      © {new Date().getFullYear()} Rafael Monteiro Odontologia
+    </div>
+  </footer>
+</BaseLayout>

@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #f8f5f0;
+  --color-sand: #e9dfd2;
+  --color-champagne: #b99a70;
+  --color-coffee: #2c211d;
+  --color-ink: #171310;
+  --color-mute: #776d65;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", Arial, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-ivory text-ink font-sans antialiased; }
+  ::selection { @apply bg-champagne text-white; }
+  :focus-visible { @apply outline-2 outline-offset-4 outline-champagne; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-12; }
+  .eyebrow { @apply text-[10px] font-semibold uppercase tracking-[.2em] text-champagne; }
+  .display { @apply font-serif font-medium tracking-[-.045em]; }
+  .button-primary { @apply inline-flex min-h-12 items-center justify-center bg-coffee px-6 text-xs font-semibold uppercase tracking-[.13em] text-white transition hover:bg-[#493832]; }
+  .button-light { @apply inline-flex min-h-12 items-center justify-center border border-white/40 px-6 text-xs font-semibold uppercase tracking-[.13em] text-white transition hover:bg-white hover:text-coffee; }
+  .line-link { @apply inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[.14em] transition hover:text-champagne; }
+  .line-link::after { content: '→'; @apply text-lg font-normal; }
+  .reveal { animation: rise .7s both; animation-timeline: view(); animation-range: entry 5% cover 25%; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; } }
